@@ -15,16 +15,16 @@ const gridCore = `
     float alpha = 0.0;
 
     float rem = mod(pos.x, squareSize);
-    alpha += smoothstep(widthX,0.0, rem);
-    alpha += smoothstep(widthX,0.0, squareSize - rem);
+    alpha += 1 - smoothstep(widthY, rem, 0.0);
+    alpha += 1 - smoothstep(widthY, squareSize - rem, 0.0);
 
     rem = mod(pos.y, squareSize);
-    alpha += smoothstep(widthY,0.0, rem);
-    alpha += smoothstep(widthY,0.0, squareSize - rem);
+    alpha += 1 - smoothstep(widthY, rem, 0.0);
+    alpha += 1 - smoothstep(widthY, squareSize - rem, 0.0);
 
     rem = mod(pos.z, squareSize);
-    alpha += smoothstep(widthZ,0.0, rem);
-    alpha += smoothstep(widthZ,0.0, squareSize - rem);
+    alpha += 1 - smoothstep(widthY, rem, 0.0);
+    alpha += 1 - smoothstep(widthY, squareSize - rem, 0.0);
 
     alpha = clamp(alpha, 0.0, 1.0);
 `;
@@ -79,7 +79,7 @@ export const GridOptiMaterial = () => new ShaderMaterial({
     precision highp float;
     varying vec3 vWorldPos;
     void main() {
-      gl_FragColor = vec4(vWorldPos.xyz, gl_FragCoord.z);
+      gl_FragColor = vec4(vWorldPos.xyz, gl_FragDepth);
     }
   `
 });
@@ -100,7 +100,7 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
       }
     `,
     depthTest: false,
-    depthWrite: false,
+    depthWrite: true,
     fragmentShader: `
       precision highp float;
       uniform float squareSize;
@@ -110,10 +110,12 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
       uniform sampler2D tDiffuse;
       varying vec2 vUv;
       void main() {
-        vec3 pos = texture2D(tDiffuse, vUv).xyz;
+        vec4 position = texture2D(tDiffuse, vUv);
+        vec3 pos = position.xyz;
         vec3 color = lineColor;
         ${gridCore}
         gl_FragColor = vec4(mix(baseColor, color, alpha), 1.0);
+        gl_FragDepth = position.w;
       }
     `
 });
