@@ -36,10 +36,6 @@ export function setThickness(val) {
 }
 
 export function render() {
-  if (!World.eMaterial.uniforms.depthTex.value) {
-    World.eMaterial.uniforms.depthTex.value = gtex;
-    World.eHitMaterial.uniforms.depthTex.value = gtex;
-  }
   const r = Game.renderer;
   r.autoClear = false;
   r.setRenderTarget(renderTarget);
