@@ -3,6 +3,7 @@ import {ShaderMaterial, Color, DoubleSide, FrontSide, BackSide, AlwaysDepth} fro
 const DEF_SQ_SIZE = 1.465138;
 
 const gridCore = `
+    vec3 gpos = pos + vec3(0.21, 0.54, 0.32);
     float dXx = abs(dFdx(pos.x));
     float dYx = abs(dFdy(pos.x));
     float dXy = abs(dFdx(pos.y));
@@ -14,13 +15,13 @@ const gridCore = `
     float widthY = max(max(dXy, dYy) * 2.5 * thickness, 0.00001);
     float widthZ = max(max(dXz, dYz) * 2.5 * thickness, 0.00001);
 
-    float rem = fract(pos.x / squareSize) * squareSize;
+    float rem = fract(gpos.x / squareSize) * squareSize;
     float alphaX = 1.0 - smoothstep(0.0, widthX, rem) + 1.0 - smoothstep(0.0, widthX, squareSize - rem);
 
-    rem = fract(pos.y / squareSize) * squareSize;
+    rem = fract(gpos.y / squareSize) * squareSize;
     float alphaY = 1.0 - smoothstep(0.0, widthY, rem) + 1.0 - smoothstep(0.0, widthY, squareSize - rem);
 
-    rem = fract(pos.z / squareSize) * squareSize;
+    rem = fract(gpos.z / squareSize) * squareSize;
     float alphaZ = 1.0 - smoothstep(0.0, widthZ, rem) + 1.0 - smoothstep(0.0, widthZ, squareSize - rem);
 
     float alpha = clamp(alphaX + alphaY + alphaZ, 0.0, 1.0);
