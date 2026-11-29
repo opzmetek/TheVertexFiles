@@ -9,7 +9,7 @@ export function initPretest() {
   const buffer = new Float32Array(width * height * 4);
   renderTarget = new WebGLRenderTarget(width, height, {
     format: RGBAFormat,
-    type: HalfFloatType,
+    type: FloatType,
     minFilter: LinearFilter,
     magFilter: LinearFilter,
     wrapS: ClampToEdgeWrapping,
