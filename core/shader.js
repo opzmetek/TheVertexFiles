@@ -14,15 +14,15 @@ const gridCore = `
 
     float alpha = 0.0;
 
-    float rem = mod(pos.x, squareSize);
+    float rem = fract(pos.x / squareSize) * squareSize;
     alpha += 1.0 - smoothstep(0.0, widthX, rem);
     alpha += 1.0 - smoothstep(0.0, widthX, squareSize - rem);
 
-    rem = mod(pos.y, squareSize);
+    rem = fract(pos.y / squareSize) * squareSize;
     alpha += 1.0 - smoothstep(0.0, widthY, rem);
     alpha += 1.0 - smoothstep(0.0, widthY, squareSize - rem);
 
-    rem = mod(pos.z, squareSize);
+    rem = fract(pos.z / squareSize) * squareSize;
     alpha += 1.0 - smoothstep(0.0, widthZ, rem);
     alpha += 1.0 - smoothstep(0.0, widthZ, squareSize - rem);
 
@@ -115,10 +115,12 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
         vec4 position = texture2D(tDiffuse, vUv);
         vec3 pos = position.xyz;
         vec3 color = lineColor;
-        if (position.x + position.y + position.z + position.w < 0.000001) color = baseColor;
+        if (position.w == 0.0) {
+          color = baseColor;
+          gl_FragDepth = 1.0
+        } else gl_FragDepth = position.w;
         ${gridCore}
         gl_FragColor = vec4(mix(baseColor, color, alpha), 1.0);
-        gl_FragDepth = position.w;
       }
     `
 });
