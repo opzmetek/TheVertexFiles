@@ -10,7 +10,6 @@ function MeeleeMixin(base) {
     }
 
     attack() {
-      console.log("Attacking");
     }
   }
 }
@@ -58,7 +57,6 @@ function RangedMixin(base) {
     }
 
     shoot() {
-      console.log("Enemy shooting");
     }
   }
 }
