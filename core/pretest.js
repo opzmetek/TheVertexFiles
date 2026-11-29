@@ -35,13 +35,25 @@ export function setThickness(val) {
     quadMat.uniforms.thickness.value = val;
 }
 
+function renderWorld(r) {
+  r.clear(true, true, true);
+  r.render(World.worldScene, Game.camera);
+}
+
+function renderDrawWorld(r) {
+  r.render(quadScene, quadCam);
+}
+
+function renderEntities(r) {
+  r.render(World.scene, Game.camera);
+}
+
 export function render() {
   const r = Game.renderer;
   r.autoClear = false;
   r.setRenderTarget(renderTarget);
-  r.clear(true, true, true);
-  r.render(World.worldScene, Game.camera);
+  renderWorld(r);
   r.setRenderTarget(null);
-  r.render(quadScene, quadCam);
-  r.render(World.scene, Game.camera);
+  renderDrawWorld(r);
+  renderEntities(r);
 }
