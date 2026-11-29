@@ -1,4 +1,4 @@
-import { RGBAFormat, HalfFloatType, Scene, BufferGeometry, Mesh, LinearFilter, ClampToEdgeWrapping, Camera, Float32BufferAttribute, WebGLRenderTarget } from "three"
+import { RGBAFormat, HalfFloatType, FloatType, Scene, BufferGeometry, Mesh, LinearFilter, ClampToEdgeWrapping, Camera, Float32BufferAttribute, WebGLRenderTarget } from "three"
 import { Game, World, GridRenderMaterial } from "barrel"
 
 let renderTarget, gtex, quadCam, quadGeom, quadMat, quadScene;
