@@ -1,5 +1,7 @@
 import {ShaderMaterial, Color, DoubleSide, FrontSide, BackSide, AlwaysDepth} from "three";
 
+const DEF_SQ_SIZE = 1.465138;
+
 const gridCore = `
     float dXx = abs(dFdx(pos.x));
     float dYx = abs(dFdy(pos.x));
@@ -24,7 +26,7 @@ const gridCore = `
     float alpha = clamp(alphaX + alphaY + alphaZ, 0.0, 1.0);
 `;
 
-export const GridMaterial = (bc = 0x000000,lineColor = 0xffa500,squareSize = 2.5) => new ShaderMaterial({
+export const GridMaterial = (bc = 0x000000,lineColor = 0xffa500,squareSize = DEF_SQ_SIZE) => new ShaderMaterial({
   uniforms: {
     lineColor: { value: new Color(lineColor) },
     squareSize: { value: squareSize },
@@ -85,7 +87,7 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
         lineColor: { value: new Color(color1) },
         baseColor: { value: new Color(color2) },
         thickness: { value: 1.0 },
-        squareSize: { value: 1.5 },
+        squareSize: { value: DEF_SQ_SIZE },
         tDiffuse: { value: tex }
     },
     vertexShader: `
@@ -115,7 +117,7 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
           gl_FragDepth = 1.0;
         } else gl_FragDepth = position.w;
         ${gridCore}
-        gl_FragColor =/* vec4(mix(baseColor, color, alpha), 1.0) */ vec4(alphaX, alphaY, alphaZ, 1.0);
+        gl_FragColor = vec4(mix(baseColor, color, alpha), 1.0);
       }
     `
 });
