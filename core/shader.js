@@ -1,4 +1,4 @@
-import {ShaderMaterial, Color, DoubleSide, FrontSide, BackSide} from "three";
+import {ShaderMaterial, Color, DoubleSide, FrontSide, BackSide, AlwaysDepth} from "three";
 
 const gridCore = `
     float dXx = abs(dFdx(pos.x));
@@ -8,23 +8,23 @@ const gridCore = `
     float dXz = abs(dFdx(pos.z));
     float dYz = abs(dFdy(pos.z));
 
-    float widthX = max(dXx, dYx) * 2.5 * thickness;
-    float widthY = max(dXy, dYy) * 2.5 * thickness;
-    float widthZ = max(dXz, dYz) * 2.5 * thickness;
+    float widthX = max(max(dXx, dYx) * 2.5 * thickness, 0.00001);
+    float widthY = max(max(dXy, dYy) * 2.5 * thickness, 0.00001);
+    float widthZ = max(max(dXz, dYz) * 2.5 * thickness, 0.00001);
 
     float alpha = 0.0;
 
     float rem = mod(pos.x, squareSize);
-    alpha += 1.0 - smoothstep(0.0, widthY, rem);
-    alpha += 1.0 - smoothstep(0.0, widthY, squareSize - rem);
+    alpha += 1.0 - smoothstep(0.0, widthX, rem);
+    alpha += 1.0 - smoothstep(0.0, widthX, squareSize - rem);
 
     rem = mod(pos.y, squareSize);
     alpha += 1.0 - smoothstep(0.0, widthY, rem);
     alpha += 1.0 - smoothstep(0.0, widthY, squareSize - rem);
 
     rem = mod(pos.z, squareSize);
-    alpha += 1.0 - smoothstep(0.0, widthY, rem);
-    alpha += 1.0 - smoothstep(0.0, widthY, squareSize - rem);
+    alpha += 1.0 - smoothstep(0.0, widthZ, rem);
+    alpha += 1.0 - smoothstep(0.0, widthZ, squareSize - rem);
 
     alpha = clamp(alpha, 0.0, 1.0);
 `;
@@ -100,7 +100,8 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
         gl_Position = vec4(position, 1.0);
       }
     `,
-    depthTest: false,
+    depthTest: true,
+    depthFunc: AlwaysDepth,
     depthWrite: true,
     fragmentShader: `
       precision highp float;
