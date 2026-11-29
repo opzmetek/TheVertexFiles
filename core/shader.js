@@ -111,7 +111,6 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
       varying vec2 vUv;
       void main() {
         vec3 pos = texture2D(tDiffuse, vUv).xyz;
-        if (all(equal(pos, vec3(0.0)))) discard;
         vec3 color = lineColor;
         ${gridCore}
         gl_FragColor = vec4(mix(baseColor, color, alpha), 1.0);
