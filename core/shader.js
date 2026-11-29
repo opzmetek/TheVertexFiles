@@ -15,16 +15,16 @@ const gridCore = `
     float alpha = 0.0;
 
     float rem = mod(pos.x, squareSize);
-    alpha += 1.0 - smoothstep(widthY, rem, 0.0);
-    alpha += 1.0 - smoothstep(widthY, squareSize - rem, 0.0);
+    alpha += 1.0 - smoothstep(0.0, widthY, rem);
+    alpha += 1.0 - smoothstep(0.0, widthY, squareSize - rem);
 
     rem = mod(pos.y, squareSize);
-    alpha += 1.0 - smoothstep(widthY, rem, 0.0);
-    alpha += 1.0 - smoothstep(widthY, squareSize - rem, 0.0);
+    alpha += 1.0 - smoothstep(0.0, widthY, rem);
+    alpha += 1.0 - smoothstep(0.0, widthY, squareSize - rem);
 
     rem = mod(pos.z, squareSize);
-    alpha += 1.0 - smoothstep(widthY, rem, 0.0);
-    alpha += 1.0 - smoothstep(widthY, squareSize - rem, 0.0);
+    alpha += 1.0 - smoothstep(0.0, widthY, rem);
+    alpha += 1.0 - smoothstep(0.0, widthY, squareSize - rem);
 
     alpha = clamp(alpha, 0.0, 1.0);
 `;
@@ -37,6 +37,8 @@ export const GridMaterial = (bc = 0x000000,lineColor = 0xffa500,squareSize = 2.5
     baseColor: { value: new Color(bc) }
   },
   side: DoubleSide,
+  depthWrite: true,
+  depthTest: true,
   vertexShader: `
     varying vec3 vWorldPos;
     void main() {
@@ -72,6 +74,8 @@ export const GridOptiMaterial = () => new ShaderMaterial({
       vWorldPos = position;
       gl_Position = pos;
     }`,
+  depthTest: true,
+  depthWrite: true,
   fragmentShader: `
     precision highp float;
     varying vec3 vWorldPos;
