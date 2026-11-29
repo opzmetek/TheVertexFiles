@@ -115,6 +115,7 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
         vec4 position = texture2D(tDiffuse, vUv);
         vec3 pos = position.xyz;
         vec3 color = lineColor;
+        if (position.x + position.y + position.z + position.w < 0.000001) color = baseColor;
         ${gridCore}
         gl_FragColor = vec4(mix(baseColor, color, alpha), 1.0);
         gl_FragDepth = position.w;
