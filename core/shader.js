@@ -15,16 +15,16 @@ const gridCore = `
     float alpha = 0.0;
 
     float rem = mod(pos.x, squareSize);
-    alpha += 1 - smoothstep(widthY, rem, 0.0);
-    alpha += 1 - smoothstep(widthY, squareSize - rem, 0.0);
+    alpha += 1.0 - smoothstep(widthY, rem, 0.0);
+    alpha += 1.0 - smoothstep(widthY, squareSize - rem, 0.0);
 
     rem = mod(pos.y, squareSize);
-    alpha += 1 - smoothstep(widthY, rem, 0.0);
-    alpha += 1 - smoothstep(widthY, squareSize - rem, 0.0);
+    alpha += 1.0 - smoothstep(widthY, rem, 0.0);
+    alpha += 1.0 - smoothstep(widthY, squareSize - rem, 0.0);
 
     rem = mod(pos.z, squareSize);
-    alpha += 1 - smoothstep(widthY, rem, 0.0);
-    alpha += 1 - smoothstep(widthY, squareSize - rem, 0.0);
+    alpha += 1.0 - smoothstep(widthY, rem, 0.0);
+    alpha += 1.0 - smoothstep(widthY, squareSize - rem, 0.0);
 
     alpha = clamp(alpha, 0.0, 1.0);
 `;
