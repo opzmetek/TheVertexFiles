@@ -18,23 +18,24 @@
   z-index:999;
 }
 
-#mobile-controls{
-    display: grid;
-    position:absolute;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(6, 1fr);
-    grid-auto-columns: 1fr;
-    gap: 10px;
-    padding: 30px;
-    align-items: stretch;
-    justify-items: stretch;
-    right:20px;
-    bottom:20px;
-    z-index:999;
-    background:transparent;
-    height: 100%;
-    width: 15vh;
-    direction: rtl;
+#mobile-controls {
+  display: grid;
+  position: absolute;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(6, 1fr);
+  grid-auto-columns: 1fr;
+  gap: 1vh;
+  padding: 4.5vh;
+  align-items: stretch;
+  justify-items: stretch;
+  right: 0px;
+  bottom: 0px;
+  z-index: 999;
+  background: transparent;
+  height: 100vh;
+  width: 23vh;
+  direction: rtl;
+  box-sizing: border-box;
 }
 
 #mobile-controls svg {
