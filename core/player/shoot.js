@@ -78,7 +78,6 @@ export function playerShoot(){
   const out = [];
   testEnemies(ray, hit.distance, out);
   const dist = penetrateEnemies(out, 100, 100) ?? hit.distance;
-  console.log(hit, dist);
   initBullet(dist, 300, direction, temp);
 }
 
@@ -106,7 +105,6 @@ function testEnemies(ray, len, out){
     if(hits[0]){
       enemy.shoot_testEnemies_dist = hits[0].distance;
       out.push(enemy);
-      console.log("HIT");
     }
   }
 }
