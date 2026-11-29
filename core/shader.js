@@ -76,7 +76,7 @@ export const GridOptiMaterial = () => new ShaderMaterial({
     precision highp float;
     varying vec3 vWorldPos;
     void main() {
-      gl_FragColor = vec4(vWorldPos.xyz, gl_FragDepth);
+      gl_FragColor = vec4(vWorldPos.xyz, gl_FragCoord.z);
     }
   `
 });
