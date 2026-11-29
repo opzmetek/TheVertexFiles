@@ -60,7 +60,7 @@ void main()
     vec3 pos = vWorldPos;
     vec3 color = lineColor;
     ${gridCore}
-    gl_FragColor = /*vec4(mix(baseColor,color, alpha),1.0)*/ vec4(widthX * 50.0, widthY * 50.0, widthZ * 50.0, 1.0);
+    gl_FragColor = vec4(mix(baseColor,color, alpha),1.0);
 }
   `,
 });
@@ -120,7 +120,7 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
           gl_FragDepth = 1.0;
         } else gl_FragDepth = position.w;
         ${gridCore}
-        gl_FragColor = vec4(mix(baseColor, color, alpha), 1.0);
+        gl_FragColor =/* vec4(mix(baseColor, color, alpha), 1.0) */ vec4(widthX * 50.0, widthY * 50.0, widthZ * 50.0, 1.0);
       }
     `
 });
