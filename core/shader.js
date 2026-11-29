@@ -34,8 +34,7 @@ export const GridMaterial = (bc = 0x000000,lineColor = 0xffa500,squareSize = 2.5
     lineColor: { value: new Color(lineColor) },
     squareSize: { value: squareSize },
     thickness: { value: 1.0 },
-    baseColor: { value: new Color(bc) },
-    depthTex: { value: null }
+    baseColor: { value: new Color(bc) }
   },
   side: DoubleSide,
   vertexShader: `
@@ -52,14 +51,12 @@ uniform float squareSize;
 uniform float thickness;
 uniform vec3 lineColor;
 uniform vec3 baseColor;
-uniform sampler2D depthTex;
 varying vec3 vWorldPos;
 
 void main() 
 {
     vec3 pos = vWorldPos;
     vec3 color = lineColor;
-    /*if (texture2D(depthTex, clamp(vWorldPos.xy * 0.5 + 0.5, 0.0, 1.0)).w < gl_FragCoord.z) discard;*/
     ${gridCore}
     gl_FragColor = vec4(mix(baseColor,color, alpha),1.0);
 }
