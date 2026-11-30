@@ -13,8 +13,10 @@ const gridCore = `
 
     vec3 width = vec3(max(max(dXx, dYx) * 2.5 * thickness, 0.00001), max(max(dXy, dYy) * 2.5 * thickness, 0.00001), max(max(dXz, dYz) * 2.5 * thickness, 0.00001));*/
     vec4 p0 = (mvp * vec4(pos, 1.0));
-    vec4 p1 = (mvp * vec4(pos+1.0, 1.0));
-    vec3 width = abs(p0.xyz / p0.w - p1.xyz / p1.w);
+    vec4 p1x = (mvp * vec4(pos+vec3(1.0,0.0,0.0), 1.0));
+    vec4 p1y = (mvp * vec4(pos+vec3(0.0,1.0,0.0), 1.0));
+    vec4 p1z = (mvp * vec4(pos+vec3(0.0,0.0,1.0), 1.0));
+    vec3 width = vec3(1.0) / vec3(abs(p0.xyz / p0.w - p1x.xyz / p1x.w).x, abs(p0.xyz/p0.w - p1y.xyz/p1y.w).y, abs(p0.xyz/p0.w - p1z.xyz/p1z.w).z) * 0.01;
 
     float rem = fract(gpos.x / squareSize) * squareSize;
     float alphaX = 1.0 - smoothstep(0.0, width.x, rem) + 1.0 - smoothstep(0.0, width.x, squareSize - rem);
