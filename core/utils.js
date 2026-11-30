@@ -17,8 +17,7 @@ export function di(n){
 export async function loadAll(arr,loader,prefix = "",suffix = "", objects){
   for(const o of arr){
     const array = (await loadOne(prefix+o+suffix, loader));
-    objects[o] = array.root;
-    array.root.allChildren = array.meshes;
+    objects[o] = array;
   }
   return objects;
 }
@@ -49,6 +48,7 @@ export function destroyThree({ scene, renderer, camera }) {
         mats.forEach(material => { materials.add(material) });
       }
       object.skeleton?.dispose();
+      object.dispose();
     });
     geometries.forEach(g => g.dispose());
     materials.forEach(m => m.dispose());
