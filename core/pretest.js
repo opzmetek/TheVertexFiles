@@ -1,7 +1,7 @@
 import { RGBAFormat, HalfFloatType, FloatType, Scene, BufferGeometry, Mesh, LinearFilter, ClampToEdgeWrapping, Camera, Float32BufferAttribute, WebGLRenderTarget } from "three"
 import { Game, World, GridRenderMaterial } from "barrel"
 
-let renderTarget, gtex, quadGeom, quadMat, quadScene;
+let renderTarget, gtex, quadGeom, quadCam, quadMat, quadScene;
 
 export function initPretest() {
   const width = Math.floor(window.innerWidth * window.devicePixelRatio);
@@ -22,7 +22,7 @@ export function initPretest() {
   gtex = renderTarget.texture;
   quadScene = new Scene();
   quadGeom = new BufferGeometry();
-
+  quadCam = new Camera();
   quadGeom.setAttribute('position',
     new Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1,  3, 0], 3)
   );
@@ -40,7 +40,7 @@ function renderWorld(r) {
 }
 
 function renderDrawWorld(r) {
-  r.render(quadScene, Game.camera);
+  r.render(quadScene, quadCam);
 }
 
 function renderEntities(r) {
