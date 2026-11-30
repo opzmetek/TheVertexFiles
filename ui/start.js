@@ -34,7 +34,7 @@ export function createStartingPanel() {
         title.onclick = cancel;
         container.appendChild(title);
 
-        const towerContainer = document.createElement('div');
+        const towerContainer = document.createElement('horizontal-scrollable');
         towerContainer.style.display = 'flex';
         towerContainer.style.gap = '15px';
         towerContainer.style.flexWrap = 'wrap';
