@@ -127,7 +127,7 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
           gl_FragDepth = 1.0;
         } else gl_FragDepth = position.w;
         ${gridCore}
-        gl_FragColor = /*vec4(mix(baseColor, color, alpha), 1.0);*/ vec4(alphaX, alphaY, alphaZ, 1.0);
+        gl_FragColor = /*vec4(mix(baseColor, color, alpha), 1.0);*/ vec4(width, 1.0);
       }
     `
 });
