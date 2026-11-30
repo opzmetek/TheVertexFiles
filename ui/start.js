@@ -4,7 +4,7 @@ export function createStartingPanel() {
     let existing = document.getElementById('starting');
     if (existing) existing.remove();
 
-    const container = document.createElement('horizontal-scrollable');
+    const container = document.createElement('div');
     container.id = 'starting';
     container.className = 'c';
     container.style.position = 'absolute';
@@ -34,7 +34,7 @@ export function createStartingPanel() {
         title.onclick = cancel;
         container.appendChild(title);
 
-        const towerContainer = document.createElement('div');
+        const towerContainer = document.createElement('horizontal-scrollable');
         towerContainer.style.display = 'flex';
         towerContainer.style.gap = '15px';
         towerContainer.style.flexWrap = 'wrap';
