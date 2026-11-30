@@ -3,7 +3,7 @@ import {ShaderMaterial, Color, DoubleSide, FrontSide, BackSide, AlwaysDepth} fro
 const DEF_SQ_SIZE = 1.465138;
 
 const gridCore = `
-    vec3 gpos = pos + vec3(0.014, -0.012, 0.046);
+    vec3 gpos = pos + vec3(0.21, 0.54, 0.32);
     float dXx = abs(dFdx(pos.x));
     float dYx = abs(dFdy(pos.x));
     float dXy = abs(dFdx(pos.y));
