@@ -1,17 +1,50 @@
 import {} from "barrel"
+import { Euler, Matrix4 } from 'three';
+
+class Bone {
+   constructor (id) {
+      this.id = World.enemyMesh.addInstance(id);
+      this.children = [];
+      this.parent = null;
+      this.rotation = new Euler(0, 0, 0);
+      this.transform = new Matrix4();
+      this.world = new Matrix4();
+   }
+   update (world) {
+      this.transform.makeRotationFromEuler(this.rotation);
+      this.world.multiplyMatrices(world, this.transform);
+      World.enemyMesh.setMatrixAt(this.id, this.world);
+      this.children.forEach(c=>c.update(this.world));
+   }
+}
 
 export function animate(e) {
    
 }
 
+export function constructEnemy(t) {
+   const {root, meshes, graph} = t;
+   const bones = [];
+   function traverse(n) {
+      bones.push(new Bone(n.id));
+      n.c.forEach(traverse);
+   }
+   traverse(graph[root]);
+}
+
 export function construct(o) {
   const meshes = o.meshes;
-  let root;
-  o.parents.forEach((p, i) =>{
-    if (p===-1) root = meshes[i];
-    else meshes[p].add(meshes[i]);
+  const graph = [];
+  o.meshes.forEach((m, i) => {
+     const id = World.enemyMesh.addGeometry(m.geometry);
+     graph[i] = {c: [], i, id};
   });
-  return {root, meshes};
+  let root = -1;
+  o.parents.forEach((p, i) =>{
+    if (p===-1) root = i;
+    else graph[p].c.push(graph[i]);
+  });
+  return {root, meshes, graph};
 }
 
 function smoothstep(tt) {
