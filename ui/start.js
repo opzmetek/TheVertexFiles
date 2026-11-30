@@ -4,7 +4,7 @@ export function createStartingPanel() {
     let existing = document.getElementById('starting');
     if (existing) existing.remove();
 
-    const container = document.createElement('div');
+    const container = document.createElement('horizontal-scrollable');
     container.id = 'starting';
     container.className = 'c';
     container.style.position = 'absolute';
