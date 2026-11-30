@@ -11,18 +11,16 @@ const gridCore = `
     float dXz = abs(dFdx(pos.z));
     float dYz = abs(dFdy(pos.z));
 
-    float widthX = max(max(dXx, dYx) * 2.5 * thickness, 0.00001);
-    float widthY = max(max(dXy, dYy) * 2.5 * thickness, 0.00001);
-    float widthZ = max(max(dXz, dYz) * 2.5 * thickness, 0.00001);
+    vec3 width = vec3(max(max(dXx, dYx) * 2.5 * thickness, 0.00001), max(max(dXy, dYy) * 2.5 * thickness, 0.00001), max(max(dXz, dYz) * 2.5 * thickness, 0.00001));
 
     float rem = fract(gpos.x / squareSize) * squareSize;
-    float alphaX = 1.0 - smoothstep(0.0, widthX, rem) + 1.0 - smoothstep(0.0, widthX, squareSize - rem);
+    float alphaX = 1.0 - smoothstep(0.0, width.x, rem) + 1.0 - smoothstep(0.0, width.x, squareSize - rem);
 
     rem = fract(gpos.y / squareSize) * squareSize;
-    float alphaY = 1.0 - smoothstep(0.0, widthY, rem) + 1.0 - smoothstep(0.0, widthY, squareSize - rem);
+    float alphaY = 1.0 - smoothstep(0.0, width.y, rem) + 1.0 - smoothstep(0.0, width.y, squareSize - rem);
 
     rem = fract(gpos.z / squareSize) * squareSize;
-    float alphaZ = 1.0 - smoothstep(0.0, widthZ, rem) + 1.0 - smoothstep(0.0, widthZ, squareSize - rem);
+    float alphaZ = 1.0 - smoothstep(0.0, width.z, rem) + 1.0 - smoothstep(0.0, width.z, squareSize - rem);
 
     float alpha = clamp(alphaX + alphaY + alphaZ, 0.0, 1.0);
 `;
