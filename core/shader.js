@@ -16,7 +16,7 @@ const gridCore = `
     vec4 p1x = (mvp * vec4(pos+vec3(1.0,0.0,0.0), 1.0));
     vec4 p1y = (mvp * vec4(pos+vec3(0.0,1.0,0.0), 1.0));
     vec4 p1z = (mvp * vec4(pos+vec3(0.0,0.0,1.0), 1.0));
-    vec3 width = vec3(1.0) / vec3(abs(p0.xyz / p0.w - p1x.xyz / p1x.w).x, abs(p0.xyz/p0.w - p1y.xyz/p1y.w).y, abs(p0.xyz/p0.w - p1z.xyz/p1z.w).z) * 0.01;
+    vec3 width = vec3(abs(p0.xyz / p0.w - p1x.xyz / p1x.w).x, abs(p0.xyz/p0.w - p1y.xyz/p1y.w).y, abs(p0.xyz/p0.w - p1z.xyz/p1z.w).z) * 0.01;
 
     float rem = fract(gpos.x / squareSize) * squareSize;
     float alphaX = 1.0 - smoothstep(0.0, width.x, rem) + 1.0 - smoothstep(0.0, width.x, squareSize - rem);
@@ -127,7 +127,7 @@ export const GridRenderMaterial = (color1, color2, tex) => new ShaderMaterial({
           gl_FragDepth = 1.0;
         } else gl_FragDepth = position.w;
         ${gridCore}
-        gl_FragColor = vec4(mix(baseColor, color, alpha), 1.0);
+        gl_FragColor = /*vec4(mix(baseColor, color, alpha), 1.0);*/ vec4(alphaX, alphaY, alphaZ, 1.0);
       }
     `
 });
