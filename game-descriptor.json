@@ -42,7 +42,8 @@
       "meta":{
         "color":"#000000",
         "alt-color":"#ffffff",
-        "obj":"ether_tower"
+        "obj":"ether_tower",
+        "music":"music_05.mp3"
       },
       "1":{
         "enemies":{
