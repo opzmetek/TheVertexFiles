@@ -12,7 +12,6 @@ export function spawnEnemy(id){
   const y = World.mesh.heightmap.get(z,x)+1;
   bones[0].setPosition(x,y,z);
   const e = new Enemy(id,World.mesh,new Vector3(x, y, z),World.yaw.position);
-  e.p = new Vector3(x, y, z);
   e.bones = bones;
   World.enemies.push(e);
 }
