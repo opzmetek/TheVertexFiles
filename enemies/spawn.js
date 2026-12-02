@@ -6,13 +6,14 @@ export function spawnEnemy(id){
     console.warn(Game.objects, id);
     return;
   }
-  const bones = constructEnemy(template);
+  const { bones, root } = constructEnemy(template);
   const x = rnd(World.box.min.x,World.box.max.x);
   const z = rnd(World.box.min.z,World.box.max.z);
   const y = World.mesh.heightmap.get(z,x)+1;
-  bones[0].setPosition(x,y,z);
-  const e = new Enemy(id,World.mesh,new Vector3(x, y, z),World.yaw.position);
+  root.setPosition(x,y,z);
+  const e = new Enemy(id, World.mesh, new Vector3(x, y, z), World.yaw.position);
   e.bones = bones;
+  e.mesh = root;
   World.enemies.push(e);
 }
 
