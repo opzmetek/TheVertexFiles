@@ -25,11 +25,15 @@ export function animate(e) {
 export function constructEnemy(t) {
    const {root, meshes, graph} = t;
    const bones = [];
-   function traverse(n) {
-      bones.push(new Bone(n.id));
-      n.c.forEach(traverse);
+   function traverse(n, parent) {
+      const bone = new Bone(n.id);
+      bones[n.i] = bone;
+      bone.parent = parent;
+      parent?.children.push(bone);
+      n.c.forEach(b => traverse(b, bone));
    }
-   traverse(graph[root]);
+   traverse(graph[root], null);
+   return {bones, root: bones[root]};
 }
 
 export function construct(o) {
