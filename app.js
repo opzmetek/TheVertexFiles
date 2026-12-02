@@ -4,7 +4,7 @@
 //license: none
 
 //imports
-import {Game, World, Audio, Player, Animation, System, loadUI, loadGame, di, remove, revive, setGuns, destroyThree, analyse, moveStep, setupScene, setupFlags, initLevel, initUtil, initParticles, updateBullets, updateParticles} from "/TheVertexFiles/barrel.js";
+import {Game, World, Audio, Player, Animation, System, loadUI, loadGame, di, remove, revive, setGuns, destroyThree, analyse, moveStep, setupScene, setupFlags, initLevel, initUtil, initParticles, updateBullets, updateParticles} from "barrel";
 
 setupScene();
 setupFlags();
