@@ -124,9 +124,7 @@ export async function importVRX(url) {
     );
 
     geom.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({color: 0xffffff}); //Will be changed
-    const mesh = new THREE.Mesh(geom, mat);
-    mesh.animations = [];
+    const mesh = { geometry: geom, animations: [] };
     meshes.push(mesh);
   }
 
@@ -149,16 +147,6 @@ export async function importVRX(url) {
       };
       meshes[o].animations.push(anim);
     }
-  }
-  if(meshes.length === 0) {
-    meshes.push(
-      new THREE.Mesh(
-        new THREE.BoxGeometry(1,1,1),
-        new THREE.MeshStandardMaterial({
-          color: 0xff0000
-        })
-      )
-    );
   }
   return {meshes, parents};
 }
