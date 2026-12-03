@@ -1,11 +1,13 @@
-import {World, Game, Animation, analyse, moveStep, updateBullets, updateParticles, render as pRender} from "barrel";
+import {World, Game, Animation, analyse, moveStep, updateBullets, updateParticles, render as pRender, animate} from "barrel";
 
 export class System {
   static last = 0;
   
   static updateState(state, time){
-    state.dt = (time - this.last) * 0.001;
+    time *= 0.001;
+    state.dt = (time - this.last);
     state.exp98 = Math.pow(0.98, state.dt * 60);
+    state.time = time;
     this.last = time;
   }
 
@@ -16,6 +18,7 @@ export class System {
   static updateEnemies(state){
     for(const e of World.enemies){
       e.move(state.dt, state.exp98);
+      animate(e, state.time);
     }
   }
 
