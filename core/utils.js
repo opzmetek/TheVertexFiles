@@ -39,7 +39,7 @@ export function destroyThree({ scene, renderer, camera }) {
     const geometries = new Set();
     const materials = new Set();
     const textures = new Set();
-    scene.traverse(object => {
+    function traverse(object) {
       if (object.geometry) {
         geometries.add(object.geometry);
       }
@@ -49,10 +49,13 @@ export function destroyThree({ scene, renderer, camera }) {
       }
       object.skeleton?.dispose();
       object.dispose();
-    });
+    }
+    scene.traverse(traverse);
+    World.worldScene.traverse(traverse);
     geometries.forEach(g => g.dispose());
     materials.forEach(m => m.dispose());
     scene.clear();
+    World.worldScene?.clear();
   }
 }
 

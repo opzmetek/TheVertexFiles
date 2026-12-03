@@ -22,7 +22,7 @@ self.addEventListener('install', event => {
         if (data && Array.isArray(data)) {
           console.log('[SW] Finded ' + data.length + ' game files.');
           await Promise.all(
-           data.map(f => cache.add("/TheVertexFiles/" + f))
+           data.map(f => cache.add("./" + f))
           );
           await notifyClients({text: `Installed v${VERSION}`});
         } else {
