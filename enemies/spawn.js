@@ -1,4 +1,4 @@
-import {rnd, Enemy, World, Game} from "barrel";
+import {rnd, Enemy, World, Game, constructEnemy} from "barrel";
 
 export function spawnEnemy(id){
   const template = Game.objects[id];
@@ -6,23 +6,15 @@ export function spawnEnemy(id){
     console.warn(Game.objects, id);
     return;
   }
-  const enemy = template.clone();
+  const { bones, root } = constructEnemy(template);
   const x = rnd(World.box.min.x,World.box.max.x);
   const z = rnd(World.box.min.z,World.box.max.z);
   const y = World.mesh.heightmap.get(z,x)+1;
-  enemy.position.set(x,y,z);
-  const e = new Enemy(id,World.mesh,enemy.position,World.yaw.position);
-  e.m = enemy;
-  e.p = enemy.position;
-  e.r = enemy.rotation;
-  e.meshes = enemy.allChildren;
-  if(e.meta.scale){
-    const s = e.meta.scale;
-    enemy.scale.set(s,s,s);
-  }
-  enemy.children.forEach(e=>e.material = World.eMaterial);
+  root.setPosition(x,y,z);
+  const e = new Enemy(id, World.mesh, new Vector3(x, y, z), World.yaw.position);
+  e.bones = bones;
+  e.mesh = root;
   World.enemies.push(e);
-  World.scene.add(enemy);
 }
 
 export function spawn(){
