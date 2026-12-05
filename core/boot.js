@@ -4,7 +4,7 @@ import {Scene, WebGLRenderer, PerspectiveCamera, Object3D, Box3, Vector3} from "
 export async function initLevel(tId, lId, loader) {
   Game.lvl = Game.manifest.levels[tId][lId];
   const meta = Game.manifest.levels[tId]?.meta ?? {};
-  const mmx = await importHeightmap("./../towers/" + meta.obj + ".vrx");
+  const mmx = await importHeightmap("./towers/" + meta.obj + ".vrx");
   World.mesh = mmx.mesh;
   World.mesh.heightmap = mmx.map;
   World.mesh.geometry.computeBoundingBox();
