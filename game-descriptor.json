@@ -1,7 +1,4 @@
 {
-  "game_objects":[
-    "./enemies/enemy.vrx"
-  ],
   "levels":{
     "solar tower":{
       "meta":{
