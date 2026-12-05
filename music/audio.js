@@ -17,7 +17,7 @@ export async function initAudio(name){
   Audio.audioCtx = new (window.AudioContext||window.WebkitAudioContext)();
   Audio.analyser = Audio.audioCtx.createAnalyser();
   Audio.analyser.fftSize = 32;
-  const res = await fetch("./music/"+name);
+  const res = await fetch("__BASE__/music/"+name);
   const buff = await res.arrayBuffer();
   console.log(res, buff);
   const buffer = await Audio.audioCtx.decodeAudioData(buff);

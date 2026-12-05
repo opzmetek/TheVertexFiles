@@ -4,14 +4,14 @@ import {Scene, WebGLRenderer, PerspectiveCamera, Object3D, Box3, Vector3} from "
 export async function initLevel(tId, lId, loader) {
   Game.lvl = Game.manifest.levels[tId][lId];
   const meta = Game.manifest.levels[tId]?.meta ?? {};
-  const mmx = await importHeightmap("./towers/" + meta.obj + ".vrx");
+  const mmx = await importHeightmap("__BASE__/towers/" + meta.obj + ".vrx");
   World.mesh = mmx.mesh;
   World.mesh.heightmap = mmx.map;
   World.mesh.geometry.computeBoundingBox();
   World.mesh.geometry.computeBoundingSphere();
   World.mesh.geometry.computeVertexNormals();
   World.box = new Box3().setFromObject(World.mesh);
-  await loadAll(Object.values(Game.lvl.enemies),loader,"./../enemies/",".vrx",Game.objects);
+  await loadAll(Object.values(Game.lvl.enemies),loader,"__BASE__/enemies/",".vrx",Game.objects);
   World.worldScene.add(World.mesh);
   return meta;
 }
@@ -66,7 +66,7 @@ export async function loadGame(){
   loader.id = "loader";
   try{
     loader.textContent = "Loading game...";
-    const mRes = await fetch("./game-descriptor.json");
+    const mRes = await fetch("__BASE__/game-descriptor.json");
     Game.manifest = await mRes.json();
     await saveManager.init();
     await revive();

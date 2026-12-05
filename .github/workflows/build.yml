@@ -34,6 +34,7 @@ jobs:
             ./ site/
 
           sed -i "s/__VERSION__/${GITHUB_SHA:0:6}/g" site/sw.js
+          find site -type f -exec sed -i "s|__BASE__|/TheVertexFiles|g" {} +
 
           find site -type f \
             | sed 's|^site/||' \

@@ -67,21 +67,21 @@
     <script type="importmap">
         {
           "imports":{
-            "three": "./three.module.js",
-            "barrel": "./barrel.js"
+            "three": "__BASE__/three.module.js",
+            "barrel": "__BASE__/barrel.js"
           }
         }
     </script>
 
-    <script type="module" src="./elements.js"></script>
+    <script type="module" src="__BASE__/elements.js"></script>
     
-    <script src="./nipplejs.min.js"></script>
+    <script src="__BASE__/nipplejs.min.js"></script>
     
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="__BASE__/app.js"></script>
 
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js')
+            navigator.serviceWorker.register('__BASE__/sw.js')
                 .then(reg => { console.log('Service Worker registred'); reg.update(); })
                 .catch(err => console.warn('SW error:', err));
             navigator.serviceWorker.onmessage = e=>{
