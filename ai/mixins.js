@@ -45,7 +45,7 @@ function RangedMixin(base) {
     
     computeSteering(dt, exp) {
       const diff = this.temp.subVectors(this.target, this.enemy.p);
-      if(diff.lengthSq() < this.prefferedDistance) diff.negate();
+      if(diff.lengthSq() < this.prefferedDistance * this.prefferedDistance) diff.negate();
       const des = diff.setY(0).normalize();
       return this.temp.copy(this.desired.lerp(des, exp)).multiplyScalar(this.enemy.speed);
     }
@@ -102,4 +102,4 @@ function JumperMixin(base) {
   }
 }
 
-export const mixins = {meelee: MeeleeMixin, spider: SpiderMixin, floating: FloatingMixin, jumper: JumperMixin};
+export const mixins = {meelee: MeeleeMixin, spider: SpiderMixin, floating: FloatingMixin, jumper: JumperMixin, ranged: RangedMixin};
