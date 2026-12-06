@@ -20,6 +20,7 @@ export class Enemy{
     this.m=null;
     this.meta = meta;
     this.mat = new Matrix4();
+    this.activeAnimation = 0;
   }
   
   move(dt, exp98) {
