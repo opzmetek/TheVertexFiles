@@ -10,7 +10,6 @@ export function spawnEnemy(id){
   const x = rnd(World.box.min.x,World.box.max.x);
   const z = rnd(World.box.min.z,World.box.max.z);
   const y = World.mesh.heightmap.get(z,x)+1;
-  root.setPosition(x,y,z);
   const e = new Enemy(id, World.mesh, new Vector3(x, y, z), World.yaw.position);
   e.bones = bones;
   e.mesh = root;

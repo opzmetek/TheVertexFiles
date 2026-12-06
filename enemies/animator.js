@@ -1,5 +1,5 @@
 import { World } from "barrel"
-import { Euler, Matrix4 } from 'three';
+import { Quaternion, Matrix4, Vector3 } from 'three';
 
 class Bone {
    constructor (id, anims) {
@@ -7,12 +7,12 @@ class Bone {
       this.animations = anims;
       this.children = [];
       this.parent = null;
-      this.rotation = new Euler(0, 0, 0);
+      this.rotation = new Quaternion();
       this.transform = new Matrix4();
       this.world = new Matrix4();
    }
    update (world) {
-      this.transform.makeRotationFromEuler(this.rotation);
+      this.transform.makeRotationFromQuaternion(this.rotation);
       this.world.multiplyMatrices(world, this.transform);
       World.enemyMesh.setMatrixAt(this.id, this.world);
       this.children.forEach(c=>c.update(this.world));
@@ -26,8 +26,7 @@ class Bone {
       const total = anim.duration + anim.offset;
       const dur = anim.duration;
       const t = smoothstep(time, total, offset, dur);
-      const np = anim.minPitch, dp = anim.maxPitch - np, ny = anim.minYaw, dy = anim.maxYaw - ny, nr = anim.minRoll, dr = anim.maxRoll - nr;
-      this.rotation.set(np + t * dp, ny + t * dy, nr + t * dr);
+      this.rotation.slerpQuaternions(anim.min, anim.max, t);
       this.children.forEach(c=>c.animate(i, time));
    }
 }

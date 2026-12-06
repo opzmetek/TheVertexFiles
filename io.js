@@ -137,14 +137,12 @@ export async function importVRX(url) {
         duration:  anims[an++],
         ox:        anims[an++],
         oy:        anims[an++],
-        oz:        anims[an++],
-        minPitch:  anims[an++],
-        minYaw:    anims[an++],
-        minRoll:   anims[an++],
-        maxPitch:  anims[an++],
-        maxYaw:    anims[an++],
-        maxRoll:   anims[an++]
+        oz:        anims[an++]
       };
+      const min = new THREE.Euler(anims[an++], anims[an++], anims[an++]);
+      const max = new THREE.Euler(anims[an++], anims[an++], anims[an++]);
+      anim.min = new THREE.Quaternion().setFromEuler(min);
+      anim.max = new THREE.Quaternion().setFromEuler(max);
       meshes[o].animations.push(anim);
     }
   }
