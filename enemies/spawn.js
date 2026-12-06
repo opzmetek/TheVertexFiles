@@ -1,4 +1,5 @@
 import {rnd, Enemy, World, Game, constructEnemy} from "barrel";
+import { Vector3 } from "three";
 
 export function spawnEnemy(id){
   const template = Game.objects[id];
