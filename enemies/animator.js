@@ -32,8 +32,8 @@ class Bone {
 }
 
 export function animate(e, time) {
-   e.root.animate(e.activeAnimation, time);
-   e.root.update(e.matrix);
+   e.mesh.animate(e.activeAnimation, time);
+   e.mesh.update(e.matrix);
 }
 
 export function constructEnemy(t) {
