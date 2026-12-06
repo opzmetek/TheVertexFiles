@@ -35,7 +35,7 @@ export async function initUtil(meta, loader) {
   }
   Game.spawner = setInterval(spawn, 5000);
   initPretest();
-  return { World.colors[0], World.colors[1] };
+  return { tColor1: World.colors[0], tColor2: World.colors[1] };
 }
 
 function customFn() {

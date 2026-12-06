@@ -47,6 +47,10 @@ function renderEntities(r) {
   r.render(World.enemyScene, Game.camera);
 }
 
+function renderScene(r) {
+  r.render(World.scene, Game.camera);
+}
+
 export function render() {
   const r = Game.renderer;
   r.autoClear = false;

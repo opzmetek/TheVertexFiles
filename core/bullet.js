@@ -1,4 +1,4 @@
-import {World, Game, raycaster, checkPlayerShoot, explode} from "barrel";
+import {World, Game, raycaster, tryPlayerShoot, explode} from "barrel";
 import {BoxGeometry, MeshBasicMaterial, AdditiveBlending, Mesh, Vector3, Vector2, Ray} from "three";
 
 const Z_AXIS = new Vector3(0, 0, 1);
@@ -40,7 +40,7 @@ export function enemyHit(ray, len){
 }
 
 export function updateBullets(dt){
-  checkPlayerShoot(dt);
+  tryPlayerShoot();
   for(let i = World.bullets.length-1;i>=0;i--){
     const b = World.bullets[i];
     b.p.addScaledVector(b.vel,dt);
