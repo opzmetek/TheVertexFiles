@@ -48,11 +48,12 @@
         }
       }
     },
-    "crimson tower":{
+    "nebula tower":{
       "meta":{
-        "alt-color":"#D62B29",
-        "color":"#000000",
-        "obj":"crimson_tower"
+        "alt-color":"#000000",
+        "color":"#ff08ff",
+        "obj":"crimson_tower",
+        "music":"music_06.mp3"
       },
       "1":{
         "enemies":{
@@ -80,7 +81,7 @@
       "maxJump":30,
       "ai":[
         "jumper",
-        "meelee"
+        "ranged"
       ],
       "inject":{
         "attackDist": 3
