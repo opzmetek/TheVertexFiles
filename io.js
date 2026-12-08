@@ -5,9 +5,12 @@ import Heightmap from './heightmap.js';
 export function exportVRX(objects, animations) {
   const objectData = [];
   let totalLength = 0;
+  const objOffsets = new Float32Array(objects.length * 3);
   objects.forEach((object, i)=>{
     const g = object.geometry.clone().toNonIndexed();
     const p = object.position;
+    const p0 = object.realParent ? object.parent.position : {x: 0, y: 0, z: 0};
+    objOffsets[i * 3] = p0.x; objOffsets[i * 3 + 1] = p0.y; objOffsets[i * 3 + 2] = p0.z;
     g.translate(p.x, p.y, p.z);
     const pos = g.attributes.position;
     const obj = {vertices: pos.array, length: pos.array.length};
@@ -18,6 +21,7 @@ export function exportVRX(objects, animations) {
 
   const vertices = new Float32Array(totalLength);
   const objSizes = new Uint32Array(objectData.length);
+  const animDurations = new Float32Array(animations.length);
   let vi = 0;
 
   objectData.forEach((obj, i)=>{
@@ -28,14 +32,15 @@ export function exportVRX(objects, animations) {
 
   let anims = [];
 
-  animations.forEach(anim => {
+  animations.forEach((anim, i) => {
+    animDurations[i] = anim.duration;
     for(const obj of objects) {
       const bone = anim.bones[obj.name];
       if(!bone){
-        anims.push(0, anim.duration, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        anims.push(0, anim.duration, 0, 0, 0, 0, 0, 0);
         continue;
       }
-      anims.push(bone.offset, bone.duration, bone.ox, bone.oy, bone.oz, bone.minPitch, bone.minYaw, bone.minRoll, bone.maxPitch, bone.maxYaw, bone.maxRoll);
+      anims.push(bone.offset, bone.duration || anim.duration, bone.minPitch, bone.minYaw, bone.minRoll, bone.maxPitch, bone.maxYaw, bone.maxRoll);
     }
   });
 
@@ -57,7 +62,7 @@ export function exportVRX(objects, animations) {
     animations.length
   ]);
   
-  const blob = new Blob([sizes, vertices, animsFinal, objSizes, parents], { type: "application/octet-stream" });
+  const blob = new Blob([sizes, vertices, animsFinal, objSizes, parents, animDurations, objOffsets], { type: "application/octet-stream" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "scene.vrx";
@@ -87,7 +92,13 @@ export async function importVRX(url) {
   off += objectSizesByteLength;
 
   const parents = new Int16Array(buffer, off, parentsByteLength / 2);
-		off += parentsByteLength;
+  off += parentsByteLength;
+
+  const offsets = new Float32Array(buffer, off, objectCount * 3);
+  off += objectCount * 12;
+
+  const durations = new Float32Array(buffer, off, animationCount);
+  off += animationCount * 4;
 
   const meshes = [];
   let vi = 0;
@@ -137,15 +148,13 @@ export async function importVRX(url) {
       const anim = {
         offset:    anims[an++],
         duration:  anims[an++],
-        ox:        anims[an++],
-        oy:        anims[an++],
-        oz:        anims[an++],
         minPitch:  anims[an++],
         minYaw:    anims[an++],
         minRoll:   anims[an++],
         maxPitch:  anims[an++],
         maxYaw:    anims[an++],
-        maxRoll:   anims[an++]
+        maxRoll:   anims[an++],
+        total: durations[a]
       };
       meshes[o].animations.push(anim);
     }
