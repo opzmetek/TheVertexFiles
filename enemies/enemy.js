@@ -1,4 +1,5 @@
 import {Game, World, EnemyAI, StaticTargetAI, mixins, explode} from "barrel";
+import {Matrix4} from "three"
 
 export class Enemy{
   constructor(name,tMesh,pos,target){
@@ -18,18 +19,16 @@ export class Enemy{
     this.r=null;
     this.m=null;
     this.meta = meta;
+    this.mat = new Matrix4();
+    this.activeAnimation = 0;
   }
   
   move(dt, exp98) {
     this.ai.move(dt, exp98);
   }
 
-  setMaterial(m) {
-    function setMat(c) {
-      c.material = m;
-      c.children.forEach(setMat);
-    }
-    setMat(this.m);
+  get matrix() {
+    return this.mat.makeTranslation(this.p);
   }
 
   damage(dmg) {
@@ -43,14 +42,7 @@ export class Enemy{
       this.p.addY(2);
       explode(this.p, Game.UP, 5, 2);
       explode(this.p, Game.DOWN, 5, 2);
-      World.scene.remove(this.m);
-    }
-    else {
-      this.setMaterial(World.eHitMaterial);
-      const self = this;
-      setTimeout(()=>{
-        self.setMaterial(World.eMaterial);
-      }, 300);
+      this.mesh.remove();
     }
   }
 }

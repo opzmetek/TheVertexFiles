@@ -135,9 +135,7 @@ export async function importVRX(url) {
     );
 
     geom.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({color: 0xffffff}); //Will be changed
-    const mesh = new THREE.Mesh(geom, mat);
-    mesh.animations = [];
+    const mesh = { geometry: geom, animations: [] };
     meshes.push(mesh);
   }
 
@@ -148,26 +146,14 @@ export async function importVRX(url) {
       const anim = {
         offset:    anims[an++],
         duration:  anims[an++],
-        minPitch:  anims[an++],
-        minYaw:    anims[an++],
-        minRoll:   anims[an++],
-        maxPitch:  anims[an++],
-        maxYaw:    anims[an++],
-        maxRoll:   anims[an++],
         total: durations[a]
       };
+      const min = new THREE.Euler(anims[an++], anims[an++], anims[an++]);
+      const max = new THREE.Euler(anims[an++], anims[an++], anims[an++]);
+      anim.min = new THREE.Quaternion().setFromEuler(min);
+      anim.max = new THREE.Quaternion().setFromEuler(max);
       meshes[o].animations.push(anim);
     }
-  }
-  if(meshes.length === 0) {
-    meshes.push(
-      new THREE.Mesh(
-        new THREE.BoxGeometry(1,1,1),
-        new THREE.MeshStandardMaterial({
-          color: 0xff0000
-        })
-      )
-    );
   }
   return {meshes, parents};
 }

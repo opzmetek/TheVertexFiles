@@ -1,5 +1,5 @@
 import {World, Game, loadAll, di, importHeightmap, initAudio, GridMaterial, GridOptiMaterial, gameUI, dash, anchor, spawn, revive, PlayerConfig, saveManager, showDebug, initPretest } from "barrel";
-import {Scene, WebGLRenderer, PerspectiveCamera, Object3D, Box3, Vector3} from "three";
+import {Scene, WebGLRenderer, PerspectiveCamera, Object3D, Box3, Vector3, BatchedMesh } from "three";
 
 export async function initLevel(tId, lId, loader) {
   Game.lvl = Game.manifest.levels[tId][lId];
@@ -11,38 +11,40 @@ export async function initLevel(tId, lId, loader) {
   World.mesh.geometry.computeBoundingSphere();
   World.mesh.geometry.computeVertexNormals();
   World.box = new Box3().setFromObject(World.mesh);
-  await loadAll(Object.values(Game.lvl.enemies),loader,"__BASE__/enemies/",".vrx",Game.objects);
+  const tColor1 = meta.color;
+  const tColor2 = meta["alt-color"] || 0x000000;
+  World.colors = [tColor1, tColor2];
+  World.eMaterial = GridMaterial(tColor1, tColor2, 0.5);
+  World.enemyScene = new Scene();
+  World.enemyMesh = new BatchedMesh(2000, 50000, 80000, World.eMaterial);
   World.worldScene.add(World.mesh);
+  World.enemyScene.add(World.enemyMesh);
+  await loadAll(Object.values(Game.lvl.enemies),loader,"__BASE__/enemies/",".vrx",Game.objects);
   return meta;
 }
 
 export async function initUtil(meta, loader) {
   loader.textContent = "Loading audio...";
   await initAudio(meta.music || "music_01.mp3");
-  const tColor1 = meta.color;
-  const tColor2 = meta["alt-color"] || 0x000000;
-  World.colors = [tColor1, tColor2];
   World.mesh.material = GridOptiMaterial();
-  World.eMaterial = GridMaterial(tColor1, tColor2, 0.5);
-  World.eHitMaterial = GridMaterial(tColor2, tColor1, 0.5);
   di("game").style.display = "block";
   di("game").appendChild(Game.renderer.domElement);
-  gameUI(tColor1, dash, anchor);
+  gameUI(World.colors[0], dash, anchor);
   if (Game.urlParams.get("debug") === "true") {
     showDebug();
   }
   Game.spawner = setInterval(spawn, 5000);
   initPretest();
-  return { tColor1, tColor2 };
+  return { tColor1: World.colors[0], tColor2: World.colors[1] };
 }
 
-function customFn(){
+function customFn() {
   Vector3.prototype.addX = function(x){this.x+=x;}
   Vector3.prototype.addY = function(y){this.y+=y;}
   Vector3.prototype.addZ = function(z){this.z+=z;}
 }
 
-export function setupScene(){
+export function setupScene() {
   customFn();
   World.scene = new Scene();
   Game.renderer = new WebGLRenderer();

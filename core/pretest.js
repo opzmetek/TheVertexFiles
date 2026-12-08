@@ -44,6 +44,10 @@ function renderDrawWorld(r) {
 }
 
 function renderEntities(r) {
+  r.render(World.enemyScene, Game.camera);
+}
+
+function renderScene(r) {
   r.render(World.scene, Game.camera);
 }
 

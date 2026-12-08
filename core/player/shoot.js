@@ -13,13 +13,14 @@ let lastShootTime = 0;
 on("shootstart",screen=>{
   const max = 1/Player.gun[0].fireRate;
   Game.camera.getWorldDirection(direction);
-  if(Player.gun[0].type === "machine") playerShooting = true;
-  else if(Player.gun[0].type === "pistol" && lastShootTime >= max) {
+  if (Player.gun[0].type==="machine") playerShooting = true;
+  if(Player.gun[0].type === "pistol" && checkPlayerShoot()) {
     playerShoot();
     lastShootTime = 0;
     Game.shake += 0.07;
   }
-  else if(Player.gun[0].type === "sniper") {
+  else if(Player.gun[0].type === "sniper" && checkPlayerShoot()) {
+    playerShooting = true;
     Animation.delete("player_sniper_zoom");
     Animation.delete("player_sniper_reset");
     const startFov = Game.camera.fov;
@@ -42,7 +43,7 @@ on("shootmove", screen=>{
 
 on("shootend", ()=>{
   if(Player.gun[0].type === "machine") playerShooting = false;
-  else if(Player.gun[0].type === "sniper") {
+  else if(Player.gun[0].type === "sniper" && playerShooting) {
     Animation.delete("player_sniper_zoom");
     Animation.delete("player_sniper_reset");
     const startFov = Game.camera.fov;
@@ -61,14 +62,18 @@ on("shootend", ()=>{
   }
 });
 
-export function checkPlayerShoot(dt){
+function checkPlayerShoot(){
   const max = 1 / Player.gun[0].fireRate;
-  lastShootTime += dt;
-  if(lastShootTime >= max && playerShooting){
-    lastShootTime = 0;
-    playerShoot();
-    Game.shake += 0.3 * max;
+  const now = performance.now();
+  if ((now - lastShootTime) * 0.001 > max) {
+    lastShootTime = now;
+    return true;
   }
+  return false;
+}
+
+export function tryPlayerShoot() {
+  if (Player.gun[0].type==="machine" && checkPlayerShoot()) playerShoot();
 }
 
 export function playerShoot(){
