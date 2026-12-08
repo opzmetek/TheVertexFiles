@@ -26,9 +26,7 @@ class Bone {
    }
    animate(i, time) {
       const anim = this.animations[i];
-      const total = anim.duration + anim.offset;
-      const dur = anim.duration;
-      const t = smoothstep(time, total, offset, dur);
+      const t = smoothstep(time, anim.total, anim.offset, anim.duration);
       this.rotation.slerpQuaternions(anim.min, anim.max, t);
       this.children.forEach(c=>c.animate(i, time));
    }
