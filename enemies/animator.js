@@ -1,8 +1,10 @@
 import { World } from "barrel"
 import { Quaternion, Matrix4, Vector3 } from 'three';
 
+const scaleTmp = new Vector3(1, 1, 1);
+
 class Bone {
-   constructor (id, anims) {
+   constructor (id, anims, offset) {
       this.id = World.enemyMesh.addInstance(id);
       this.animations = anims;
       this.children = [];
@@ -10,9 +12,10 @@ class Bone {
       this.rotation = new Quaternion();
       this.transform = new Matrix4();
       this.world = new Matrix4();
+      this.offset = offset;
    }
    update (world) {
-      this.transform.makeRotationFromQuaternion(this.rotation);
+      this.transform.compose(this.offset, this.rotation, scaleTmp);
       this.world.multiplyMatrices(world, this.transform);
       World.enemyMesh.setMatrixAt(this.id, this.world);
       this.children.forEach(c=>c.update(this.world));
@@ -40,7 +43,7 @@ export function constructEnemy(t) {
    const {root, meshes, graph} = t;
    const bones = [];
    function traverse(n, parent) {
-      const bone = new Bone(n.id, n.animations);
+      const bone = new Bone(n.id, n.animations, n.offset);
       bones[n.i] = bone;
       bone.parent = parent;
       parent?.children.push(bone);
@@ -55,7 +58,7 @@ export function construct(o) {
   const graph = [];
   o.meshes.forEach((m, i) => {
      const id = World.enemyMesh.addGeometry(m.geometry);
-     graph[i] = { c: [], i, id, animations: m.animations };
+     graph[i] = { c: [], i, id, animations: m.animations, offset: m.offset };
   });
   let root = -1;
   o.parents.forEach((p, i) =>{

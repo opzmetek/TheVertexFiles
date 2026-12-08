@@ -94,11 +94,11 @@ export async function importVRX(url) {
   const parents = new Int16Array(buffer, off, parentsByteLength / 2);
   off += parentsByteLength;
 
-  const offsets = new Float32Array(buffer, off, objectCount * 3);
-  off += objectCount * 12;
-
   const durations = new Float32Array(buffer, off, animationCount);
   off += animationCount * 4;
+
+  const offsets = new Float32Array(buffer, off, objectCount * 3);
+  off += objectCount * 12;
 
   const meshes = [];
   let vi = 0;
@@ -135,7 +135,7 @@ export async function importVRX(url) {
     );
 
     geom.computeVertexNormals();
-    const mesh = { geometry: geom, animations: [] };
+    const mesh = { geometry: geom, animations: [], offset: new THREE.Vector3(offsets[o], offsets[o + 1], offsets[o + 2]) };
     meshes.push(mesh);
   }
 
