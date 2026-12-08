@@ -6,6 +6,7 @@ const scaleTmp = new Vector3(1, 1, 1);
 class Bone {
    constructor (id, anims, offset) {
       this.id = World.enemyMesh.addInstance(id);
+      World.enemyMesh.setVisibleAt(this.id, true);
       this.animations = anims;
       this.children = [];
       this.parent = null;
