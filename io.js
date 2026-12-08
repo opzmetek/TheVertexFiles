@@ -77,7 +77,7 @@ export async function importVRX(url) {
 
   let off = 0;
 
-  const [verticesByteLength, animsByteLength, objectSizesByteLength, parentsByteLength, objectCount, animationCount] = new Uint32Array(buffer, 0, 5);
+  const [verticesByteLength, animsByteLength, objectSizesByteLength, parentsByteLength, objectCount, animationCount] = new Uint32Array(buffer, 0, 6);
   off += 24;
 
   const vertexCount = verticesByteLength / 4;
