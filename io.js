@@ -33,14 +33,14 @@ export function exportVRX(objects, animations) {
   let anims = [];
 
   animations.forEach((anim, i) => {
-    animDurations[i] = anim.duration;
+    animDurations[i] = anim.period;
     for(const obj of objects) {
       const bone = anim.bones[obj.name];
       if(!bone){
-        anims.push(0, anim.duration, 0, 0, 0, 0, 0, 0);
+        anims.push(0, anim.period, 0, 0, 0, 0, 0, 0);
         continue;
       }
-      anims.push(bone.offset, bone.duration || anim.duration, bone.minPitch, bone.minYaw, bone.minRoll, bone.maxPitch, bone.maxYaw, bone.maxRoll);
+      anims.push(bone.offset, bone.duration || anim.period, bone.minPitch, bone.minYaw, bone.minRoll, bone.maxPitch, bone.maxYaw, bone.maxRoll);
     }
   });
 
