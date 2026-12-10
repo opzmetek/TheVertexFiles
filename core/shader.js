@@ -36,10 +36,13 @@ export const GridMaterial = (bc = 0x000000,lineColor = 0xffa500,squareSize = DEF
   depthWrite: true,
   depthTest: true,
   vertexShader: `
+    #include <common>
+    #include <batching_pars_vertex>
     varying vec3 vWorldPos;
     void main() {
+      #include <batching_vertex>
       vWorldPos = position;
-      vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      vec4 p = projectionMatrix * modelViewMatrix * vec4(transformed, 1.0);
       gl_Position = p;
     }
   `,
