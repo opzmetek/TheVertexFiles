@@ -1,4 +1,4 @@
-import {World, Game, Animation, analyse, moveStep, updateBullets, updateParticles, render as pRender, animate, getCameraFrustrum } from "barrel";
+import {World, Game, Animation, analyse, moveStep, updateBullets, updateParticles, render as pRender, animate, getCamerafrustum } from "barrel";
 
 export class System {
   static last = 0;
@@ -8,7 +8,7 @@ export class System {
     state.dt = (time - this.last);
     state.exp98 = Math.pow(0.98, state.dt * 60);
     state.time = time;
-    state.frustrum = getCameraFrustrum();
+    state.frustum = getCamerafrustum();
     this.last = time;
   }
 
@@ -19,7 +19,7 @@ export class System {
   static updateEnemies(state){
     for(const e of World.enemies){
       e.move(state.dt, state.exp98);
-      if (!state.frustrum.intersectsSphere(e.sphere)) animate(e, state.time);
+      if (!state.frustum.intersectsSphere(e.sphere)) animate(e, state.time);
       else e.setVisible(false);
     }
   }

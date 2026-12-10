@@ -17,7 +17,7 @@ export async function initLevel(tId, lId, loader) {
   World.eMaterial = GridMaterial(tColor1, tColor2, 0.5);
   World.enemyScene = new Scene();
   World.enemyMesh = new BatchedMesh(2000, 50000, 80000, World.eMaterial);
-  World.enemyMesh.frustrumCuled = false;
+  World.enemyMesh.frustumCulled = false;
   World.enemyMap = new Map();
   World.worldScene.add(World.mesh);
   World.enemyScene.add(World.enemyMesh);

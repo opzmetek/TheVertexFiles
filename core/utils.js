@@ -1,5 +1,5 @@
 import {Game, Player, World, Audio, importVRX, construct} from "barrel";
-import {Group, AxesHelper, SkeletonHelper, Matrix4, Frustrum} from "three";
+import {Group, AxesHelper, SkeletonHelper, Matrix4, Frustum} from "three";
 
 export function getByPath(obj,path,stepsUp=0){
   const p=path.split('.');
@@ -88,10 +88,10 @@ export function showDebug() {
   return { axesHelper, skeletonHelper };
 }
 
-const frustrum = new Frustrum();
+const frustum = new Frustum();
 const mat = new Matrix4();
 
-export function getCameraFrustrum() {
+export function getCamerafrustum() {
   mat.multiplyMatrices(Game.camera.projectionMatrix, Game.camera.matrixWorldInverse);
-  frustrum.setFromProjectionMatrix(mat);
+  frustum.setFromProjectionMatrix(mat);
 }
