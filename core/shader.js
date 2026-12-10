@@ -42,8 +42,8 @@ export const GridMaterial = (bc = 0x000000,lineColor = 0xffa500,squareSize = DEF
     void main() {
       #include <batching_vertex>
       vWorldPos = position;
-      vec4 p = projectionMatrix * modelViewMatrix * vec4(transformed, 1.0);
-      gl_Position = p;
+      vec4 mvp = modelViewMatrix * batchingMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mvp;
     }
   `,
   fragmentShader: `
