@@ -49,7 +49,7 @@ export class Enemy{
 
   setVisible(v) {
     if (this.visible !== v) {
-      this.bone.setVisible(v);
+      this.mesh.setVisible(v);
     }
   }
 }
