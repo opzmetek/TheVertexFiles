@@ -32,9 +32,14 @@ class Bone {
       this.rotation.slerpQuaternions(anim.min, anim.max, t);
       this.children.forEach(c=>c.animate(i, time));
    }
+   setVisible(v) {
+      World.enemyMesh.setVisibleAt(this.id, v);
+      this.children.forEach(c=>c.setVisible(v));
+   }
 }
 
 export function animate(e, time) {
+   e.setVisible(true);
    e.mesh.animate(e.activeAnimation, time);
    e.mesh.update(e.matrix);
 }

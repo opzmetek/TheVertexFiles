@@ -1,5 +1,5 @@
-import {Game, World, EnemyAI, StaticTargetAI, mixins, explode} from "barrel";
-import {Matrix4} from "three"
+import { Game, World, EnemyAI, StaticTargetAI, mixins, explode } from "barrel";
+import { Matrix4, Sphere, Vector3 } from "three"
 
 export class Enemy{
   constructor(name,tMesh,pos,target){
@@ -21,6 +21,7 @@ export class Enemy{
     this.meta = meta;
     this.mat = new Matrix4();
     this.activeAnimation = 0;
+    this.sphere = new Sphere(pos, 3);
   }
   
   move(dt, exp98) {
@@ -43,6 +44,12 @@ export class Enemy{
       explode(this.p, Game.UP, 5, 2);
       explode(this.p, Game.DOWN, 5, 2);
       this.mesh.remove();
+    }
+  }
+
+  setVisible(v) {
+    if (this.visible !== v) {
+      this.bone.setVisible(v);
     }
   }
 }
