@@ -37,10 +37,10 @@ export function exportVRX(objects, animations) {
     for(const obj of objects) {
       const bone = anim.bones[obj.name];
       if(!bone){
-        anims.push(0, anim.period, 0, 0, 0, 0, 0, 0);
+        anims.push(0, anim.period * .001, 0, 0, 0, 0, 0, 0);
         continue;
       }
-      anims.push(bone.offset, bone.duration || anim.period, bone.minPitch, bone.minYaw, bone.minRoll, bone.maxPitch, bone.maxYaw, bone.maxRoll);
+      anims.push(bone.offset * .001, bone.duration * .001 || anim.period * .001, bone.minPitch, bone.minYaw, bone.minRoll, bone.maxPitch, bone.maxYaw, bone.maxRoll);
     }
   });
 
