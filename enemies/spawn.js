@@ -7,11 +7,11 @@ export function spawnEnemy(id){
     console.warn(Game.objects, id);
     return;
   }
-  const { bones, root } = constructEnemy(template);
   const x = rnd(World.box.min.x,World.box.max.x);
   const z = rnd(World.box.min.z,World.box.max.z);
   const y = World.mesh.heightmap.get(z,x)+1;
   const e = new Enemy(id, World.mesh, new Vector3(x, y, z), World.yaw.position);
+  const { bones, root } = constructEnemy(template, e);
   e.bones = bones;
   e.mesh = root;
   World.enemies.push(e);

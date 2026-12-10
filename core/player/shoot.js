@@ -97,20 +97,16 @@ export function shoot(pos, speed){
 const tempVec = new Vector3();
 
 function testEnemies(ray, len, out){
-  const sql = 16;
-  for(const enemy of World.enemies){
-    tempVec.subVectors(enemy.p, ray.origin);
-    const t = tempVec.dot(ray.direction);
-    if(t<-4||t>len+4||tempVec.lengthSq()-t*t>sql) continue;
-    hits.length = 0;
-    raycaster.ray = ray;
-    raycaster.near = 0;
-    raycaster.far = len;
-    raycaster.intersectObject(enemy.m, true, hits);
-    if(hits[0]){
-      enemy.shoot_testEnemies_dist = hits[0].distance;
-      out.push(enemy);
-    }
+  raycaster.near = 0;
+  raycaster.ray = ray;
+  raycaster.far = len;
+  hits.length = 0;
+  raycaster.intersectObject(World.enemyMesh, true, hits);
+  for (const hit of hits) {
+    if (!hit) continue;
+    const enemy = World.enemyMap.get(hit.batchId);
+    enemy.shoot_testEnemies_dist = hit.distance;
+    out.push(enemy);
   }
 }
 

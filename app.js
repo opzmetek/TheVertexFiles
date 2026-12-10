@@ -52,7 +52,6 @@ export function startGame(tId,lId){
   }
 
   function reset(){
-    World.enemies.forEach(e=>remove(e.m));
     World.enemies.length = 0;
     World.bullets.length = 0;
     remove(World.mesh);

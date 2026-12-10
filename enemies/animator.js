@@ -4,8 +4,9 @@ import { Quaternion, Matrix4, Vector3 } from 'three';
 const scaleTmp = new Vector3(1, 1, 1);
 
 class Bone {
-   constructor (id, anims, offset) {
+   constructor (id, anims, offset, e) {
       this.id = World.enemyMesh.addInstance(id);
+      World.enemyMap.set(this.id, e);
       World.enemyMesh.setVisibleAt(this.id, true);
       this.animations = anims;
       this.children = [];
@@ -38,11 +39,11 @@ export function animate(e, time) {
    e.mesh.update(e.matrix);
 }
 
-export function constructEnemy(t) {
+export function constructEnemy(t, e) {
    const {root, meshes, graph} = t;
    const bones = [];
    function traverse(n, parent) {
-      const bone = new Bone(n.id, n.animations, n.offset);
+      const bone = new Bone(n.id, n.animations, n.offset, e);
       bones[n.i] = bone;
       bone.parent = parent;
       parent?.children.push(bone);

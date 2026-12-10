@@ -52,10 +52,12 @@ export function destroyThree({ scene, renderer, camera }) {
     }
     scene.traverse(traverse);
     World.worldScene.traverse(traverse);
+    World.enemyScene.traverse(traverse);
     geometries.forEach(g => g.dispose());
     materials.forEach(m => m.dispose());
     scene.clear();
     World.worldScene?.clear();
+    World.enemyScene?.clear();
   }
 }
 

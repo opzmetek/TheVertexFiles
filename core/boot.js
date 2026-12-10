@@ -18,6 +18,7 @@ export async function initLevel(tId, lId, loader) {
   World.enemyScene = new Scene();
   World.enemyMesh = new BatchedMesh(2000, 50000, 80000, World.eMaterial);
   World.enemyMesh.frustrumCuled = false;
+  World.enemyMap = new Map();
   World.worldScene.add(World.mesh);
   World.enemyScene.add(World.enemyMesh);
   await loadAll(Object.values(Game.lvl.enemies),loader,"__BASE__/enemies/",".vrx",Game.objects);
