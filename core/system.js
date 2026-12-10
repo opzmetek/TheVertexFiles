@@ -8,7 +8,7 @@ export class System {
     state.dt = (time - this.last);
     state.exp98 = Math.pow(0.98, state.dt * 60);
     state.time = time;
-    state.frustum = getCamerafrustum();
+    state.frustum = getCameraFrustum();
     this.last = time;
   }
 

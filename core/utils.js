@@ -91,7 +91,8 @@ export function showDebug() {
 const frustum = new Frustum();
 const mat = new Matrix4();
 
-export function getCamerafrustum() {
+export function getCameraFrustum() {
   mat.multiplyMatrices(Game.camera.projectionMatrix, Game.camera.matrixWorldInverse);
   frustum.setFromProjectionMatrix(mat);
+  return frustum;
 }
