@@ -1,4 +1,4 @@
-import {World, Game, Animation, analyse, moveStep, updateBullets, updateParticles, render as pRender, animate, getCamerafrustum } from "barrel";
+import {World, Game, Animation, analyse, moveStep, updateBullets, updateParticles, render as pRender, animate, getCameraFrustum } from "barrel";
 
 export class System {
   static last = 0;
