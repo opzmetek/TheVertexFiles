@@ -19,7 +19,7 @@ export class System {
   static updateEnemies(state){
     for(const e of World.enemies){
       e.move(state.dt, state.exp98);
-      if (!state.frustum.intersectsSphere(e.sphere)) animate(e, state.time);
+      if (state.frustum.intersectsSphere(e.sphere)) animate(e, state.time);
       else e.setVisible(false);
     }
   }
