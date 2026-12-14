@@ -64,7 +64,7 @@ export const saveManager = new SaveManager();
 
 export async function saveGame() {
   await saveManager.save("user_key_controls", keyCodes);
-  await saveManager.save("user_options", Object.fromEntries(document.getElementById("options-center").querySelectorAll("input").map(el => [el.id, el.value])))
+  await saveManager.save("user_options", Object.fromEntries(Array.from(document.getElementById("options-center").querySelectorAll("input"), el => [ el.id, el.value ] )))
   await saveManager.save("user_state_save", UserState);
 }
 
