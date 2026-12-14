@@ -30,7 +30,7 @@ class SaveManager {
         "readwrite"
       );
       const store = transaction.objectStore(this.storeName);
-      store.put({...data,version: 1,savedAt: Date.now()}, slot);
+      store.put(data, slot);
       transaction.oncomplete = () => resolve(true);
       transaction.onerror = () => reject(transaction.error);
     });
