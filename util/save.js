@@ -79,6 +79,6 @@ export async function revive() {
   }
   const opts = await saveManager.load("user_options");
   if (opts) {
-    Object.entries(opts).forEach(entry => document.getElementById(entry[0])?.value = entry[1]);
+    Object.entries(opts).forEach(entry => document.getElementById(entry[0]).value = entry[1]);
   }
 }
