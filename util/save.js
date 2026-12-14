@@ -1,4 +1,4 @@
-import {UserState} from "barrel"
+import { UserState, keyCodes } from "barrel"
 
 class SaveManager {
   constructor() {
@@ -47,6 +47,7 @@ class SaveManager {
       request.onerror = () => reject(request.error);
     });
   }
+
   async delete(slot) {
     return new Promise((resolve, reject) => {
       const transaction = this.db.transaction(
@@ -62,12 +63,22 @@ class SaveManager {
 export const saveManager = new SaveManager();
 
 export async function saveGame() {
-  await saveManager.save("state_save", UserState);
+  await saveManager.save("user_key_controls", keyCodes);
+  await saveManager.save("user_options", Object.fromEntries(document.getElementById("options-center").querySelectorAll("input").map(el => [el.id, el.value])))
+  await saveManager.save("user_state_save", UserState);
 }
 
 export async function revive() {
-  const data = await saveManager.load("state_save");
+  const data = await saveManager.load("user_state_save");
   if (data) {
     Object.assign(UserState, data);
+  }
+  const kc = await saveManager.load("user_key_controls");
+  if (kc) {
+    Object.assign(keyCodes, kc);
+  }
+  const opts = await saveManager.load("user_options");
+  if (opts) {
+    Object.entries(opts).forEach(entry => document.getElementById(entry[0])?.value = entry[1]);
   }
 }

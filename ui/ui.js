@@ -1,4 +1,4 @@
-import {Game, World, Player, PlayerConfig, keyCodes, di, createStartingPanel, playerShoot, emit, on} from "barrel";
+import {Game, World, Player, PlayerConfig, keyCodes, di, createStartingPanel, playerShoot, emit, on, saveGame } from "barrel";
 
 const MAX_PITCH = 1.55;
 
@@ -52,6 +52,8 @@ export function loadUI(){
   
   di("start-game").onclick=createStartingPanel;
   window.addEventListener("resize", resize);
+  window.addEventListener("beforeunload", async (e) => { await saveGame(); e.returnValue = true; e.preventDefault(); } )
+  setInterval(saveGame, 30000);
 }
 
 on("sprintstart", () => {
