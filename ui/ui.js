@@ -2,6 +2,12 @@ import {Game, World, Player, PlayerConfig, keyCodes, di, createStartingPanel, pl
 
 const MAX_PITCH = 1.55;
 
+export function resize() {
+  Game.renderer.setSize(window.innerWidth,window.innerHeight);
+  Game.camera.aspect = window.innerWidth/window.innerHeight;
+  Game.camera.updateProjectionMatrix();
+}
+
 export function loadUI(){
   di("cfar").onchange = e=>{
     Game.camera.far = +e.target.value;
@@ -45,11 +51,7 @@ export function loadUI(){
   }
   
   di("start-game").onclick=createStartingPanel;
-  window.addEventListener("resize",e=>{
-   Game.renderer.setSize(window.innerWidth,window.innerHeight);
-    Game.camera.aspect = window.innerWidth/window.innerHeight;
-    Game.camera.updateProjectionMatrix();
-  });
+  window.addEventListener("resize", resize);
 }
 
 on("sprintstart", () => {
@@ -231,9 +233,8 @@ Game.renderer.domElement.releasePointerCapture(e.pointerId);
   }
 }
 
-export function pointerLock(){
+export function pointerLock() {
   const gcanvas = di("game");
-  gcanvas.requestFullscreen().then(()=>{
-    if(!Game.mobile)Game.renderer.domElement.requestPointerLock();
-  });
+  if(!Game.mobile) Game.renderer.domElement.requestPointerLock();
+  gcanvas.requestFullscreen();
 }

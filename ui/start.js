@@ -1,4 +1,4 @@
-import {Game, pointerLock, startGame} from "barrel";
+import {Game, pointerLock, startGame, resize} from "barrel";
 
 export function createStartingPanel() {
     let existing = document.getElementById('starting');
@@ -110,9 +110,10 @@ export function createStartingPanel() {
 
             levelDiv.addEventListener('click', () => {
                 // spustí hru
+                container.remove(); // zmizí panel
                 startGame(towerName,levelName);
                 pointerLock();
-                container.remove(); // zmizí panel
+                resize();
             });
 
             levelsContainer.appendChild(levelDiv);
