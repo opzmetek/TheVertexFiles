@@ -62,6 +62,7 @@ export function startGame(tId,lId){
     di("mobile-controls")?.remove();
     clearInterval(Game.spawner);
     Game.paused = false;
+    World.yaw.position.set(0, 0, 0);
     console.log("CLEAR");
   }
   
